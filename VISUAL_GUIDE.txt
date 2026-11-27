@@ -1,0 +1,358 @@
+═══════════════════════════════════════════════════════════════════════════
+   ECHOES OF BATHALA PITCH DECK - VISUAL GUIDE
+═══════════════════════════════════════════════════════════════════════════
+
+                    🎊 YOUR COMPLETE WEBSITE IS READY! 🎊
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                         WHAT YOU HAVE NOW                            ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+    ┌─────────────────────────────────────────────────────────┐
+    │  🌐 BROWSER: http://localhost:3000                      │
+    ├─────────────────────────────────────────────────────────┤
+    │  ═══════════════════════════════════════════════════    │
+    │  ║  ECHOES OF BATHALA                             ║    │
+    │  ║  The Vertical Multiplayer Stack                ║    │
+    │  ║                                                 ║    │
+    │  ║  ✨ ✨ ✨ ✨ ✨ ✨ ✨ ✨ ✨ ✨           │
+    │  ║  (Animated Fireflies Floating)                  ║    │
+    │  ║                                                 ║    │
+    │  ║  [Explore the Pitch] [Meet the Team]           ║    │
+    │  ═══════════════════════════════════════════════════    │
+    │                                                          │
+    │  ━━━ SECTION 1: PROBLEM ━━━                            │
+    │  ┌─────────┐ ┌─────────┐ ┌─────────┐                 │
+    │  │  P2P &  │ │ Metered │ │Prohibit-│                 │
+    │  │  Unity  │ │  Cloud  │ │ ive R&D │                 │
+    │  │ Servers │ │   CCU   │ │         │                 │
+    │  └─────────┘ └─────────┘ └─────────┘                 │
+    │                                                          │
+    │  ━━━ SECTION 2: STACK ━━━                             │
+    │  ⚡ ZeroAlloc  🛡️ UltraGate  💾 MetaState            │
+    │                                                          │
+    │  ━━━ SECTION 3: GAME ━━━                              │
+    │  🎮 Echoes of Bathala                                  │
+    │  [GIF: Quest Tool] [GIF: VFX] [GIF: Collision]        │
+    │                                                          │
+    │  ━━━ SECTIONS 4-9 ━━━                                 │
+    │  Competition • Market • Business • Proof • etc...      │
+    │                                                          │
+    │  ━━━ SECTION 10: TEAM ━━━                             │
+    │  ┌────────┐ ┌────────┐ ┌────────┐ ┌────────┐        │
+    │  │  Mark  │ │ Andrei │ │  Ron   │ │Matthew │        │
+    │  │  Photo │ │ Photo  │ │ Photo  │ │ Photo  │        │
+    │  └────────┘ └────────┘ └────────┘ └────────┘        │
+    │                                                          │
+    │  ━━━ FOOTER ━━━                                        │
+    │  GitHub • Twitter • Email • © 2026                     │
+    └─────────────────────────────────────────────────────────┘
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                     WHAT YOU NEED TO ADD                             ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+  📸 TEAM PHOTOS (4 files)
+  ═══════════════════════════
+  
+  Add to folder: public/team/
+  
+  ┌─────────────────┐  ┌─────────────────┐
+  │   mark.jpg      │  │  andrei.jpg     │
+  │   800x800px     │  │  800x800px      │
+  │   < 500KB       │  │  < 500KB        │
+  └─────────────────┘  └─────────────────┘
+  
+  ┌─────────────────┐  ┌─────────────────┐
+  │   ron.jpg       │  │  matthew.jpg    │
+  │   800x800px     │  │  800x800px      │
+  │   < 500KB       │  │  < 500KB        │
+  └─────────────────┘  └─────────────────┘
+
+
+  🎬 DEMO GIFS (3 files)
+  ═══════════════════════════
+  
+  Add to folder: public/demos/
+  
+  ┌─────────────────────────┐
+  │   quest-tool.gif        │
+  │   Unity Quest Editor    │
+  │   < 2MB                 │
+  └─────────────────────────┘
+  
+  ┌─────────────────────────┐
+  │   vfx-timeline.gif      │
+  │   VFX Timeline Editor   │
+  │   < 2MB                 │
+  └─────────────────────────┘
+  
+  ┌─────────────────────────┐
+  │   collision-authoring.gif│
+  │   Collision Box Tool    │
+  │   < 2MB                 │
+  └─────────────────────────┘
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                        QUICK START STEPS                             ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+  STEP 1: Install Node.js
+  ═══════════════════════════════════════
+  
+  → Go to: https://nodejs.org
+  → Download version 18 or higher
+  → Install
+  → Verify: node --version
+
+
+  STEP 2: Open Terminal
+  ═══════════════════════════════════════
+  
+  Windows:  Win + R → type "cmd" → Enter
+  Mac:      Cmd + Space → type "terminal" → Enter
+
+
+  STEP 3: Navigate to Project
+  ═══════════════════════════════════════
+  
+  cd C:\path\to\PitchDeck        (Windows)
+  cd /path/to/PitchDeck          (Mac/Linux)
+
+
+  STEP 4: Install Dependencies
+  ═══════════════════════════════════════
+  
+  npm install
+  
+  ⏱️ This takes 1-2 minutes
+
+
+  STEP 5: Start Dev Server
+  ═══════════════════════════════════════
+  
+  npm run dev
+  
+  You should see:
+  ┌─────────────────────────────────────┐
+  │ ▲ Next.js 14.x.x                   │
+  │ - Local:    http://localhost:3000  │
+  │ - Network:  http://192.168.x.x     │
+  │                                     │
+  │ ✓ Ready in 2.3s                    │
+  └─────────────────────────────────────┘
+
+
+  STEP 6: Open Browser
+  ═══════════════════════════════════════
+  
+  → Open browser
+  → Go to: http://localhost:3000
+  → 🎉 SEE YOUR PITCH DECK!
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                         FILE LOCATIONS                               ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+  PitchDeck/
+  │
+  ├── 📄 Documentation (Read these!)
+  │   ├── START_HERE.md ⭐ START HERE FIRST!
+  │   ├── SETUP.md
+  │   ├── HOW_TO_ADD_CONTENT.md
+  │   ├── QUICK_REFERENCE.md
+  │   └── LAUNCH_CHECKLIST.md
+  │
+  ├── 📁 public/
+  │   ├── team/              ← PUT YOUR PHOTOS HERE ⭐
+  │   │   ├── mark.jpg
+  │   │   ├── andrei.jpg
+  │   │   ├── ron.jpg
+  │   │   └── matthew.jpg
+  │   │
+  │   └── demos/             ← PUT YOUR GIFS HERE ⭐
+  │       ├── quest-tool.gif
+  │       ├── vfx-timeline.gif
+  │       └── collision-authoring.gif
+  │
+  └── 📁 src/
+      └── components/
+          └── sections/
+              ├── Team.tsx   ← Update team info here
+              └── Game.tsx   ← Update for GIFs
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                        WEBSITE SECTIONS                              ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+  ┌─────────────────────────────────────────────┐
+  │  1️⃣  HERO                                   │
+  │  "Echoes of Bathala"                        │
+  │  With animated fireflies ✨                 │
+  └─────────────────────────────────────────────┘
+  
+  ┌─────────────────────────────────────────────┐
+  │  2️⃣  PROBLEM                                │
+  │  Why indie multiplayer ventures fail        │
+  │  • P2P Issues                               │
+  │  • CCU Costs                                │
+  │  • R&D Time                                 │
+  └─────────────────────────────────────────────┘
+  
+  ┌─────────────────────────────────────────────┐
+  │  3️⃣  VERTICAL STACK                         │
+  │  6 subsystems with benchmarks               │
+  │  • ZeroAlloc • Lakas • UltraGate            │
+  │  • MetaState • Observability • Workbench    │
+  └─────────────────────────────────────────────┘
+  
+  ┌─────────────────────────────────────────────┐
+  │  4️⃣  FLAGSHIP GAME                          │
+  │  Echoes of Bathala showcase                 │
+  │  ⭐ 3 Unity Workbench demo GIFs ⭐         │
+  └─────────────────────────────────────────────┘
+  
+  ┌─────────────────────────────────────────────┐
+  │  5️⃣  COMPETITION                            │
+  │  vs SpatialOS & Photon Cloud                │
+  │  Comparison table                           │
+  └─────────────────────────────────────────────┘
+  
+  ┌─────────────────────────────────────────────┐
+  │  6️⃣  MARKET OPPORTUNITY                     │
+  │  TAM: $43.6B                                │
+  │  SAM & SOM projections                      │
+  └─────────────────────────────────────────────┘
+  
+  ┌─────────────────────────────────────────────┐
+  │  7️⃣  BUSINESS MODEL                         │
+  │  Phase 1: B2C Steam                         │
+  │  Phase 2: B2B Infrastructure                │
+  └─────────────────────────────────────────────┘
+  
+  ┌─────────────────────────────────────────────┐
+  │  8️⃣  PROOF OF FEASIBILITY                   │
+  │  R&D already complete                       │
+  │  Measured benchmarks                        │
+  └─────────────────────────────────────────────┘
+  
+  ┌─────────────────────────────────────────────┐
+  │  9️⃣  FINANCIALS                             │
+  │  3-year pro-forma                           │
+  │  Break-even: 494 copies                     │
+  └─────────────────────────────────────────────┘
+  
+  ┌─────────────────────────────────────────────┐
+  │  🔟 ROADMAP                                 │
+  │  18-month execution plan                    │
+  │  Risk mitigation strategies                 │
+  └─────────────────────────────────────────────┘
+  
+  ┌─────────────────────────────────────────────┐
+  │  👥 TEAM                                    │
+  │  4 member profiles                          │
+  │  ⭐ Add your photos here ⭐                │
+  └─────────────────────────────────────────────┘
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                         DEPLOY TO WEB                                ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+  OPTION 1: Vercel (Easiest)
+  ═══════════════════════════════════════
+  
+  npm i -g vercel
+  vercel
+  
+  → Follow prompts
+  → Get live URL in 2 minutes!
+  → Free for personal projects
+
+
+  OPTION 2: Netlify
+  ═══════════════════════════════════════
+  
+  npm i -g netlify-cli
+  netlify deploy --prod
+  
+  → Follow prompts
+  → Get live URL
+  → Also free!
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                      TROUBLESHOOTING                                 ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+  ❌ "npm not found"
+  → Install Node.js from nodejs.org
+
+
+  ❌ "Port 3000 in use"
+  → Run: npx kill-port 3000
+  → Then: npm run dev
+
+
+  ❌ "Photos not showing"
+  → Check file names (lowercase .jpg)
+  → Files in public/team/ folder?
+  → Hard refresh: Ctrl + Shift + R
+
+
+  ❌ "Site won't build"
+  → Delete node_modules folder
+  → Run: npm install
+  → Run: npm run build
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                         CHECKLIST                                    ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+  BEFORE PRESENTING:
+  
+  ☐ Node.js installed
+  ☐ npm install completed
+  ☐ npm run dev works
+  ☐ All 4 team photos added
+  ☐ All 3 demo GIFs added
+  ☐ Team info updated
+  ☐ Site deployed online
+  ☐ Tested on mobile
+  ☐ Practiced navigation
+  ☐ Backup plan ready
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║                      🎊 YOU'RE READY! 🎊                            ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+              Your pitch deck website is complete!
+              
+              All you need:
+              ✅ Add 4 photos
+              ✅ Add 3 GIFs
+              ✅ Deploy
+              ✅ Present!
+              
+              Time needed: 15-30 minutes
+              
+              
+       ┌───────────────────────────────────────────────┐
+       │                                               │
+       │   Good luck with your presentation! 🚀        │
+       │                                               │
+       │   You've got this! 💪                         │
+       │                                               │
+       └───────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════
+   Questions? Check START_HERE.md or SETUP.md for detailed help!
+═══════════════════════════════════════════════════════════════════════════
