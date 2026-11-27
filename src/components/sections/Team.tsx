@@ -1,45 +1,37 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, User } from 'lucide-react';
+import { Github } from 'lucide-react';
 import Image from 'next/image';
 
 const teamMembers = [
   {
     name: 'Mark Joseph D. Amarille',
-    role: 'Technical Lead',
-    bio: 'Specialized in multiplayer architecture and high-performance C# systems.',
-    image: '/team/mark.jpg', // Placeholder - replace with actual image
-    github: '#',
-    linkedin: '#',
-    email: 'mark@echoes.ph',
+    role: 'Lead Systems Architect & Backend Engineer',
+    bio: 'Engineered the entire physics system, Unity tooling ecosystem, and backend infrastructure from scratch. Architected the multiplayer engine powering every networked interaction.',
+    image: 'https://github.com/Markism-JA.png',
+    github: 'https://github.com/Markism-JA',
   },
   {
     name: 'Andrei Dimasaka',
-    role: 'Game Design Lead',
-    bio: 'Expert in RPG systems and Philippine mythology integration.',
-    image: '/team/andrei.jpg', // Placeholder - replace with actual image
-    github: '#',
-    linkedin: '#',
-    email: 'andrei@echoes.ph',
+    role: 'Game Client Developer',
+    bio: 'Engineered the complete character animation pipeline from rigging to combat execution. Built ability systems, input architecture, inventory management, and boss fight mechanics. Transforms Philippine mythology into responsive, fluid gameplay experiences.',
+    image: 'https://github.com/AndreiDimasaka.png',
+    github: 'https://github.com/AndreiDimasaka',
   },
   {
     name: 'Ron Sherwin Bugarin',
-    role: 'Backend Engineer',
-    bio: 'Specialized in distributed systems and server infrastructure.',
-    image: '/team/ron.jpg', // Placeholder - replace with actual image
-    github: '#',
-    linkedin: '#',
-    email: 'ron@echoes.ph',
+    role: 'Backend & API Developer',
+    bio: 'Architected scalable REST APIs and backend services handling player state, progression, and real-time events. Co-engineered the dynamic questing system with branching narratives and adaptive difficulty based on player choices.',
+    image: 'https://github.com/Doffy777.png',
+    github: 'https://github.com/Doffy777',
   },
   {
     name: 'Matthew Molina',
-    role: 'DevOps & Infrastructure',
-    bio: 'Expert in deployment automation and observability systems.',
-    image: '/team/matthew.jpg', // Placeholder - replace with actual image
-    github: '#',
-    linkedin: '#',
-    email: 'matthew@echoes.ph',
+    role: 'Lead Game Client Dev & UI/UX Designer',
+    bio: 'Orchestrates team workflows and owns the complete player experience. Built terrains, environments, UI systems, character creation, monster AI and combat behaviors, authentication, game loop, plus SFX/music integration.',
+    image: 'https://github.com/coderold.png',
+    github: 'https://github.com/coderold',
   },
 ];
 
@@ -72,13 +64,18 @@ export default function Team() {
               viewport={{ once: true }}
               className="glass hover:border-bathala-gold transition-all duration-300 overflow-hidden group"
             >
-              {/* Profile Image Placeholder */}
-              <div className="relative w-full aspect-square bg-bathala-void/50 overflow-hidden">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <User className="w-24 h-24 text-bathala-gold/30 group-hover:text-bathala-gold/50 transition-colors" />
+              {/* Profile Image */}
+              <div className="relative w-full aspect-square bg-bathala-void/50 overflow-hidden p-3">
+                <div className="relative w-full h-full rounded-lg overflow-hidden">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
                 {/* Overlay gradient on hover */}
-                <div className="absolute inset-0 bg-gradient-to-t from-bathala-navy via-transparent to-transparent opacity-60" />
+                <div className="absolute inset-0 bg-gradient-to-t from-bathala-navy via-transparent to-transparent opacity-60 pointer-events-none" />
               </div>
 
               {/* Member Info */}
@@ -92,27 +89,15 @@ export default function Team() {
                 </p>
 
                 {/* Social Links */}
-                <div className="flex items-center space-x-3 pt-4 border-t border-bathala-gold/20">
+                <div className="flex items-center pt-4 border-t border-bathala-gold/20">
                   <a
                     href={member.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="p-2 rounded-lg bg-bathala-gold/10 hover:bg-bathala-gold/20 transition-colors"
                     aria-label="GitHub"
                   >
                     <Github className="w-4 h-4 text-bathala-light" />
-                  </a>
-                  <a
-                    href={member.linkedin}
-                    className="p-2 rounded-lg bg-bathala-gold/10 hover:bg-bathala-gold/20 transition-colors"
-                    aria-label="LinkedIn"
-                  >
-                    <Linkedin className="w-4 h-4 text-bathala-light" />
-                  </a>
-                  <a
-                    href={`mailto:${member.email}`}
-                    className="p-2 rounded-lg bg-bathala-gold/10 hover:bg-bathala-gold/20 transition-colors"
-                    aria-label="Email"
-                  >
-                    <Mail className="w-4 h-4 text-bathala-light" />
                   </a>
                 </div>
               </div>
