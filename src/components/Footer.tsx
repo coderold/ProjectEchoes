@@ -13,8 +13,7 @@ export default function Footer() {
           </p>
           
           <p className="text-bathala-light/50 text-sm">
-            © 2026 Echoes of Bathala Team. TECHNOPRENEURSHIP (BM2506) — Venture Concept
-            Pitch.
+            © 2026 Echoes of Bathala Team.
           </p>
           <p className="text-bathala-light/40 text-xs mt-2">
             Mark Joseph D. Amarille • Andrei Dimasaka • Ron Sherwin Bugarin • Matthew
