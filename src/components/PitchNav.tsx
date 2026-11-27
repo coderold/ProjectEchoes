@@ -51,7 +51,7 @@ export default function PitchNav() {
   };
 
   return (
-    <div className="fixed right-8 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-3">
+    <div className="hidden md:flex fixed right-8 top-1/2 -translate-y-1/2 z-50 flex-col gap-3">
       {/* Up button */}
       <button
         onClick={() => scrollToSection('up')}

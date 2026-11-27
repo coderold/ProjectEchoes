@@ -32,24 +32,24 @@ const problems = [
 
 export default function Problem() {
   return (
-    <section id="problem" className="relative bg-bathala-dark">
+    <section id="problem" className="relative bg-bathala-forest">
       <div className="container mx-auto px-6 max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="font-display text-4xl md:text-5xl font-bold gradient-text mb-4">
+          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold gradient-text mb-3 md:mb-4">
             The Problem
           </h2>
-          <p className="text-xl text-bathala-light/80">
+          <p className="text-lg md:text-xl text-bathala-ivory/80">
             Why Indie & AA Multiplayer Ventures Fail
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 mb-12 md:mb-16">
           {problems.map((problem, index) => (
             <motion.div
               key={index}
@@ -57,19 +57,19 @@ export default function Problem() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
               viewport={{ once: true }}
-              className="glass p-8 hover:border-bathala-gold transition-all duration-300"
+              className="glass p-6 md:p-8 hover:border-bathala-teal transition-all duration-300"
             >
-              <div className="flex items-center justify-center w-16 h-16 rounded-full bg-bathala-gold/10 mb-6 mx-auto">
-                <problem.icon className="w-8 h-8 text-bathala-gold" />
+              <div className="flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-bathala-teal/10 mb-4 md:mb-6 mx-auto border border-bathala-teal/30">
+                <problem.icon className="w-7 h-7 md:w-8 md:h-8 text-bathala-teal-bright" />
               </div>
-              <h3 className="font-display text-xl font-semibold text-bathala-lightGold mb-6 text-center">
+              <h3 className="font-display text-lg md:text-xl font-semibold text-bathala-teal-bright mb-4 md:mb-6 text-center leading-tight">
                 {problem.title}
               </h3>
-              <ul className="space-y-4">
+              <ul className="space-y-3 md:space-y-4">
                 {problem.points.map((point, idx) => (
-                  <li key={idx} className="flex items-start text-bathala-light/90">
-                    <span className="text-bathala-gold mr-2 mt-1">•</span>
-                    <span className="text-sm leading-relaxed">{point}</span>
+                  <li key={idx} className="flex items-start text-bathala-ivory/90">
+                    <span className="text-bathala-teal-bright text-lg mr-3 mt-0.5 flex-shrink-0">•</span>
+                    <span className="text-sm md:text-base leading-relaxed">{point}</span>
                   </li>
                 ))}
               </ul>
@@ -82,17 +82,17 @@ export default function Problem() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
-          className="glass p-8 border-l-4 border-bathala-gold"
+          className="glass p-6 md:p-8 border-l-4 border-bathala-teal bg-bathala-teal/5"
         >
-          <div className="flex items-start space-x-4">
-            <Users className="w-6 h-6 text-bathala-gold flex-shrink-0 mt-1" />
+          <div className="flex items-start space-x-3 md:space-x-4">
+            <Users className="w-6 h-6 md:w-7 md:h-7 text-bathala-teal-bright flex-shrink-0 mt-1" />
             <div>
-              <h4 className="font-display text-lg font-semibold text-bathala-lightGold mb-2">
+              <h4 className="font-display text-lg md:text-xl font-semibold text-bathala-teal-bright mb-2 md:mb-3">
                 Player-Side Gap
               </h4>
-              <p className="text-bathala-light/90 leading-relaxed">
-                PC action-RPG players want skill-based, persistent worlds with fair
-                server-authoritative economies—not pay-to-win crypto schemes or
+              <p className="text-bathala-ivory/90 text-sm md:text-base leading-relaxed">
+                <strong className="text-bathala-teal-bright font-semibold">PC action-RPG players want</strong> skill-based, persistent worlds with fair
+                server-authoritative economies—<strong className="text-bathala-lavender font-semibold">not</strong> pay-to-win crypto schemes or
                 instanced lobbies.
               </p>
             </div>

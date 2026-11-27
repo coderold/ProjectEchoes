@@ -120,22 +120,34 @@ body {
 /* Section styling - responsive */
 section {
   min-height: 100vh;
-  padding: 100px 20px 60px;
+  padding: 80px 20px 80px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+section > .container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
 @media (min-width: 768px) {
   section {
-    padding: 120px 40px 80px;
+    padding: 100px 40px 100px;
   }
 }
 
 @media (min-width: 1024px) {
   section {
-    padding: 140px 60px 100px;
+    padding: 120px 60px 120px;
+  }
+}
+
+@media (max-height: 800px) {
+  section {
+    padding: 60px 20px 60px;
   }
 }
 
