@@ -37,19 +37,19 @@ const teamMembers = [
 
 export default function Team() {
   return (
-    <section id="team" className="relative bg-bathala-navy">
+    <section id="team" className="relative bg-bathala-navy py-20">
       <div className="container mx-auto px-6 max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-center mb-12 md:mb-16"
         >
-          <h2 className="font-display text-4xl md:text-5xl font-bold gradient-text mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold gradient-text mb-4 leading-tight">
             Meet the Team
           </h2>
-          <p className="text-xl text-bathala-light/80 max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl text-bathala-light/80 max-w-2xl mx-auto px-4">
             Four passionate technopreneurs building the future of multiplayer gaming
           </p>
         </motion.div>
