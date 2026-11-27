@@ -9,38 +9,48 @@ module.exports = {
     extend: {
       colors: {
         bathala: {
-          dark: '#0a0e1a',
-          navy: '#1a1f3a',
-          blue: '#2a3f5f',
-          gold: '#d4a574',
-          lightGold: '#f4d9a6',
-          void: '#1e1534',
-          light: '#e8d5b5',
+          ink: '#07110f',
+          forest: '#0b211b',
+          'forest-light': '#163a2e',
+          teal: '#6eb6a6',
+          'teal-bright': '#b1ead3',
+          lavender: '#c8b5d8',
+          sky: '#89c9e8',
+          mint: '#a8e6cf',
+          ivory: '#f2eee3',
+          muted: '#9eaa9e',
         },
       },
       fontFamily: {
-        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
-        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        display: ['Cinzel', 'serif'],
+        body: ['Inter', 'sans-serif'],
       },
       animation: {
-        'firefly': 'firefly 3s ease-in-out infinite',
+        'firefly': 'twinkle 3s infinite alternate, drift 8s ease-in-out infinite',
         'float': 'float 6s ease-in-out infinite',
         'glow': 'glow 2s ease-in-out infinite alternate',
         'fadeIn': 'fadeIn 0.6s ease-out forwards',
         'slideUp': 'slideUp 0.6s ease-out forwards',
+        'spin': 'spin 25s linear infinite',
       },
       keyframes: {
-        firefly: {
-          '0%, 100%': { transform: 'translateY(0px) translateX(0px)', opacity: '0.4' },
-          '50%': { transform: 'translateY(-20px) translateX(10px)', opacity: '1' },
+        twinkle: {
+          'from': { opacity: '0.15', transform: 'scale(0.6)' },
+          'to': { opacity: '1', transform: 'scale(1.2)' },
+        },
+        drift: {
+          '0%, 100%': { transform: 'translateY(0) translateX(0)' },
+          '25%': { transform: 'translateY(-8px) translateX(5px)' },
+          '50%': { transform: 'translateY(-4px) translateX(-3px)' },
+          '75%': { transform: 'translateY(-10px) translateX(2px)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-20px)' },
         },
         glow: {
-          '0%': { textShadow: '0 0 10px rgba(212, 165, 116, 0.5)' },
-          '100%': { textShadow: '0 0 20px rgba(212, 165, 116, 0.8), 0 0 30px rgba(212, 165, 116, 0.6)' },
+          '0%': { textShadow: '0 0 10px rgba(232, 199, 120, 0.5)' },
+          '100%': { textShadow: '0 0 20px rgba(232, 199, 120, 0.8), 0 0 30px rgba(232, 199, 120, 0.6)' },
         },
         fadeIn: {
           '0%': { opacity: '0' },
@@ -49,6 +59,9 @@ module.exports = {
         slideUp: {
           '0%': { transform: 'translateY(30px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+        spin: {
+          'to': { rotate: '360deg' },
         },
       },
     },

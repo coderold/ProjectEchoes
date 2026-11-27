@@ -57,14 +57,14 @@ export default function Hero() {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <a
-              href="#problem"
-              className="px-8 py-4 bg-gradient-to-r from-bathala-gold to-bathala-lightGold text-bathala-dark font-semibold rounded-lg hover:shadow-lg hover:shadow-bathala-gold/50 transition-all duration-300 transform hover:scale-105"
+              href="/pitch"
+              className="px-8 py-4 bg-gradient-to-r from-bathala-teal to-bathala-teal-bright text-bathala-ink font-semibold rounded-lg hover:shadow-lg hover:shadow-bathala-teal/50 transition-all duration-300 transform hover:scale-105"
             >
               Explore the Pitch
             </a>
             <a
               href="#team"
-              className="px-8 py-4 glass text-bathala-light font-semibold rounded-lg hover:border-bathala-gold transition-all duration-300"
+              className="px-8 py-4 glass text-bathala-ivory font-semibold rounded-lg hover:border-bathala-teal transition-all duration-300"
             >
               Meet the Team
             </a>
