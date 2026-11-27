@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Echoes of Bathala - Vertical Multiplayer Stack',
   description: 'Eliminating Multiplayer R&D Risk and Cloud CCU Taxes Through an Open-Core Bare-Metal C# Stack',
   keywords: ['multiplayer', 'game development', 'C#', 'Unity', 'open-source', 'Philippines'],
+  icons: {
+    icon: '/favicon.svg',
+  },
 };
 
 export default function RootLayout({
@@ -14,6 +17,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+      </head>
       <body>{children}</body>
     </html>
   );

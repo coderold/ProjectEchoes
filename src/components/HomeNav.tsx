@@ -21,11 +21,8 @@ export default function HomeNav() {
     >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <a href="#hero" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 rounded-full border border-bathala-teal bg-bathala-forest-light flex items-center justify-center group-hover:border-bathala-teal-bright transition-colors">
-              <span className="text-bathala-teal-bright font-heading font-bold text-sm">EB</span>
-            </div>
-            <span className="font-heading text-lg font-semibold gradient-text hidden sm:block">
+          <a href="#hero" className="group">
+            <span className="font-heading text-lg font-semibold gradient-text">
               Echoes of Bathala
             </span>
           </a>
