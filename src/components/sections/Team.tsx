@@ -115,8 +115,8 @@ export default function Team() {
         >
           <p className="text-bathala-light/90 text-lg leading-relaxed max-w-3xl mx-auto">
             United by a vision to eliminate multiplayer infrastructure barriers and showcase
-            Philippine mythology to the world, we've built what larger studios spend years
-            and millions attempting—and we're just getting started.
+            Philippine mythology to the world, we're building what larger studios spend years
+            and millions attempting. This is just the beginning.
           </p>
         </motion.div>
       </div>

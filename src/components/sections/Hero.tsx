@@ -76,8 +76,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 1.2 }}
             className="mt-16 text-xs sm:text-sm text-bathala-light/60 px-4"
           >
-            <p className="mb-2">TECHNOPRENEURSHIP (BM2506) — VENTURE CONCEPT PITCH</p>
-            <p>November 27, 2026</p>
+            <p>Building the future of multiplayer gaming</p>
           </motion.div>
         </motion.div>
 
