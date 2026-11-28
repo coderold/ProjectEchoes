@@ -140,9 +140,11 @@ export default function Team() {
                 >
                   <Image
                     src={member.image}
-                    alt={member.name}
+                    alt={`${member.name} - ${member.role}`}
                     fill
                     className="object-cover"
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                 </motion.div>
                 {/* Overlay gradient on hover */}
@@ -172,7 +174,7 @@ export default function Team() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 rounded-lg bg-bathala-gold/10 hover:bg-bathala-teal/20 transition-colors"
-                    aria-label="GitHub"
+                    aria-label={`${member.name}'s GitHub profile`}
                     whileHover={{ scale: 1.1, rotate: 5 }}
                     whileTap={{ scale: 0.9 }}
                   >
