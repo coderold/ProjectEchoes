@@ -1,0 +1,22 @@
+{
+  "name": "Echoes of Bathala - Vertical Multiplayer Stack",
+  "short_name": "Echoes of Bathala",
+  "description": "Eliminating Multiplayer R&D Risk and Cloud CCU Taxes Through an Open-Core Bare-Metal C# Stack",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#6eb6a6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "productivity", "education"],
+  "scope": "/",
+  "lang": "en-US",
+  "dir": "ltr"
+}
