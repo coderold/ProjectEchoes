@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
 import Fireflies from '@/components/Fireflies';
 import PitchNav from '@/components/PitchNav';
 import { PITCH_SECTIONS } from '@/lib/pitchSections';
+import { Home } from 'lucide-react';
 
 import Problem from '@/components/sections/Problem';
 import Stack from '@/components/sections/Stack';
@@ -16,26 +16,31 @@ import Financials from '@/components/sections/Financials';
 import Roadmap from '@/components/sections/Roadmap';
 import EndCard from '@/components/sections/EndCard';
 
-
 export default function PitchDeck() {
   return (
     <div className="relative bg-bathala-ink">
       <Fireflies />
       <PitchNav sections={PITCH_SECTIONS} />
 
-      {/* Back to home */}
+      {/* Back to home — text on sm+, icon-only on mobile */}
       <a
         href="/"
-        className="fixed top-6 left-6 z-50 px-3 py-1.5 rounded-md border border-bathala-teal/30 text-bathala-teal text-xs font-body font-medium hover:bg-bathala-teal/10 hover:border-bathala-teal transition-colors duration-150"
         aria-label="Back to home"
+        className="fixed top-4 left-4 z-50 flex items-center gap-2 px-3 py-1.5 rounded-md border border-bathala-teal/30 text-bathala-teal text-xs font-body font-medium hover:bg-bathala-teal/10 hover:border-bathala-teal transition-colors duration-150"
       >
-        ← Home
+        <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
+        <span className="hidden sm:inline">Home</span>
       </a>
 
-      {/* Slide container — CSS scroll snap */}
+      {/* Slide container
+          Desktop: h-dvh + scroll-snap for PPT feel
+          Mobile:  normal scroll, no snap, sections size to content */}
       <main
         id="pitch-slides"
-        className="h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth"
+        className="
+          md:h-[100dvh] md:overflow-y-scroll md:snap-y md:snap-mandatory
+          overflow-x-hidden
+        "
         style={{ scrollbarWidth: 'none' }}
       >
         <style>{`#pitch-slides::-webkit-scrollbar { display: none; }`}</style>

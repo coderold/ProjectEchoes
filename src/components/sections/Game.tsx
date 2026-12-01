@@ -2,23 +2,12 @@
 
 import { motion } from 'framer-motion';
 import { Globe, Shield, Coins, Server } from 'lucide-react';
+import SlideSection from '@/components/SlideSection';
 
 const features = [
-  {
-    icon: Globe,
-    title: 'Systemic World Simulation',
-    description: 'Persistent Light vs. Void Ash chunk control driven by collective player action — powered by MetaState.',
-  },
-  {
-    icon: Shield,
-    title: 'Distinct IP',
-    description: 'Pre-colonial Philippine mythology standing out from generic Western fantasy ARPGs.',
-  },
-  {
-    icon: Coins,
-    title: 'Steam-Compliant Economy',
-    description: "Closed, server-authoritative Perlas ↔ Baku loop via ISteamMicroTxn. Zero crypto/NFTs, modeled on EVE Online's ISK/PLEX compliance.",
-  },
+  { icon: Globe,  title: 'Systemic World Simulation', description: 'Persistent Light vs. Void Ash chunk control driven by collective player action — powered by MetaState.' },
+  { icon: Shield, title: 'Distinct IP',                description: 'Pre-colonial Philippine mythology standing out from generic Western fantasy ARPGs.' },
+  { icon: Coins,  title: 'Steam-Compliant Economy',    description: "Closed, server-authoritative Perlas ↔ Baku loop via ISteamMicroTxn. Zero crypto/NFTs." },
 ];
 
 const tools = [
@@ -37,28 +26,23 @@ const item = {
 
 export default function Game() {
   return (
-    <section
-      id="game"
-      className="h-screen snap-start overflow-hidden bg-bathala-ink flex items-center justify-center px-6 sm:px-10 lg:px-16"
-    >
+    <SlideSection id="game" bg="ink">
       <div className="w-full max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
           viewport={{ once: true }}
-          className="mb-8"
+          className="mb-7"
         >
           <p className="text-bathala-teal text-xs font-medium tracking-widest uppercase mb-3 font-body">03 — Flagship Game</p>
-          <h2 className="font-display font-800 text-bathala-ivory leading-tight" style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.75rem)' }}>
+          <h2 className="font-display font-800 text-bathala-ivory leading-tight" style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2.75rem)' }}>
             Echoes of Bathala — Proving the Stack in Production
           </h2>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {/* Left col */}
           <div className="flex flex-col gap-3">
-            {/* Game features */}
             {features.map((f, i) => (
               <motion.div
                 key={i}
@@ -79,7 +63,6 @@ export default function Game() {
               </motion.div>
             ))}
 
-            {/* Architecture split */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -87,8 +70,8 @@ export default function Game() {
               viewport={{ once: true }}
               className="rounded-xl border border-bathala-teal/15 bg-bathala-forest/30 px-5 py-4"
             >
-              <h3 className="font-display font-700 text-bathala-teal-bright text-sm mb-3">Clean Architectural Split</h3>
-              <div className="space-y-2">
+              <h3 className="font-display font-700 text-bathala-teal-bright text-sm mb-2">Clean Architectural Split</h3>
+              <div className="space-y-1.5">
                 <div className="flex items-start gap-2">
                   <Server className="w-3.5 h-3.5 text-bathala-teal mt-0.5 shrink-0" aria-hidden="true" />
                   <p className="text-bathala-ivory/70 text-xs font-body"><span className="text-bathala-ivory font-semibold">Client (Unity)</span> — Pure presentation shell + 6-tool authoring workbench.</p>
@@ -98,20 +81,19 @@ export default function Game() {
                   <p className="text-bathala-ivory/70 text-xs font-body"><span className="text-bathala-ivory font-semibold">Server (.NET 10)</span> — 7-phase pipeline owning combat, physics, loot, and economy.</p>
                 </div>
               </div>
-              <p className="text-bathala-teal text-xs font-body mt-3 font-semibold">Result: cheat-resistant gameplay, zero Unity server licensing exposure.</p>
+              <p className="text-bathala-teal text-xs font-body mt-2 font-semibold">Result: cheat-resistant gameplay, zero Unity server licensing exposure.</p>
             </motion.div>
           </div>
 
-          {/* Right col — Workbench tools */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, delay: 0.15 }}
             viewport={{ once: true }}
-            className="rounded-xl border border-bathala-teal/15 bg-bathala-forest/30 p-5 flex flex-col"
+            className="rounded-xl border border-bathala-teal/15 bg-bathala-forest/30 p-5"
           >
-            <h3 className="font-display font-700 text-bathala-teal-bright text-sm mb-4">Unity Workbench — 6 Tools</h3>
-            <div className="flex-1 space-y-0 divide-y divide-bathala-teal/10">
+            <h3 className="font-display font-700 text-bathala-teal-bright text-sm mb-3">Unity Workbench — 6 Tools</h3>
+            <div className="divide-y divide-bathala-teal/10">
               {tools.map((t, i) => (
                 <motion.div
                   key={t.num}
@@ -120,9 +102,9 @@ export default function Game() {
                   initial="hidden"
                   whileInView="show"
                   viewport={{ once: true }}
-                  className="flex items-center gap-3 py-2.5"
+                  className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0"
                 >
-                  <span className="font-display font-700 text-bathala-teal text-xs w-6 shrink-0 tabular-nums">{t.num}</span>
+                  <span className="font-display font-700 text-bathala-teal text-xs w-5 shrink-0 tabular-nums">{t.num}</span>
                   <div>
                     <p className="text-bathala-ivory text-xs font-semibold font-body">{t.name}</p>
                     <p className="text-bathala-muted text-xs font-body">{t.desc}</p>
@@ -133,6 +115,6 @@ export default function Game() {
           </motion.div>
         </div>
       </div>
-    </section>
+    </SlideSection>
   );
 }
