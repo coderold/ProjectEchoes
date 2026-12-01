@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Fireflies from '@/components/Fireflies';
 import PitchNav from '@/components/PitchNav';
-import { Home } from 'lucide-react';
+import { PITCH_SECTIONS } from '@/lib/pitchSections';
 
 import Problem from '@/components/sections/Problem';
 import Stack from '@/components/sections/Stack';
@@ -16,50 +16,30 @@ import Financials from '@/components/sections/Financials';
 import Roadmap from '@/components/sections/Roadmap';
 import EndCard from '@/components/sections/EndCard';
 
+
 export default function PitchDeck() {
-  const [hideHomeButton, setHideHomeButton] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-      
-      // Hide home button when near the bottom (within 300px)
-      setHideHomeButton(scrollPosition >= documentHeight - 300);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <>
-      {/* Back to home button - Desktop */}
+    <div className="relative bg-bathala-ink">
+      <Fireflies />
+      <PitchNav sections={PITCH_SECTIONS} />
+
+      {/* Back to home */}
       <a
         href="/"
-        className={`fixed top-6 left-6 z-50 px-4 py-2 glass text-bathala-teal-bright text-sm font-medium hover:border-bathala-teal transition-all duration-500 rounded-lg hover:opacity-100 hidden sm:flex items-center gap-2 ${
-          hideHomeButton ? 'opacity-0 pointer-events-none' : 'opacity-60'
-        }`}
+        className="fixed top-6 left-6 z-50 px-3 py-1.5 rounded-md border border-bathala-teal/30 text-bathala-teal text-xs font-body font-medium hover:bg-bathala-teal/10 hover:border-bathala-teal transition-colors duration-150"
+        aria-label="Back to home"
       >
         ← Home
       </a>
 
-      {/* Mobile home button - icon only */}
-      <a
-        href="/"
-        className={`fixed top-6 left-6 z-50 w-10 h-10 glass flex items-center justify-center text-bathala-teal-bright hover:border-bathala-teal transition-all duration-500 rounded-lg hover:opacity-100 sm:hidden ${
-          hideHomeButton ? 'opacity-0 pointer-events-none' : 'opacity-60'
-        }`}
-        aria-label="Home"
+      {/* Slide container — CSS scroll snap */}
+      <main
+        id="pitch-slides"
+        className="h-screen overflow-y-scroll snap-y snap-mandatory scroll-smooth"
+        style={{ scrollbarWidth: 'none' }}
       >
-        <Home className="w-5 h-5" />
-      </a>
-      
-      {/* Floating navigation */}
-      <PitchNav />
-      
-      <main className="relative">
-        <Fireflies />
+        <style>{`#pitch-slides::-webkit-scrollbar { display: none; }`}</style>
+
         <Problem />
         <Stack />
         <Game />
@@ -71,6 +51,6 @@ export default function PitchDeck() {
         <Roadmap />
         <EndCard />
       </main>
-    </>
+    </div>
   );
 }

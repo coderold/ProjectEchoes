@@ -1,132 +1,164 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { PITCH_SECTIONS } from '@/lib/pitchSections';
 import { ChevronUp, ChevronDown } from 'lucide-react';
 
-const sections = [
-  'problem',
-  'stack',
-  'game',
-  'competition',
-  'market',
-  'business',
-  'proof',
-  'financials',
-  'roadmap',
-];
+const SECTION_LABELS: Record<string, string> = {
+  problem:     'Problem',
+  stack:       'The Stack',
+  game:        'Flagship Game',
+  competition: 'Competition',
+  market:      'Market',
+  business:    'Business Model',
+  proof:       'Proof',
+  financials:  'Financials',
+  roadmap:     'Roadmap',
+  end:         'Thank You',
+};
 
-export default function PitchNav() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+interface PitchNavProps {
+  sections: string[];
+}
 
+export default function PitchNav({ sections }: PitchNavProps) {
+  const [current, setCurrent] = useState(0);
+
+  /* Track which slide is in view via IntersectionObserver */
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + window.innerHeight / 2;
-      
-      const sectionElements = sections.map(id => document.getElementById(id));
-      const currentSectionIndex = sectionElements.findIndex((el) => {
-        if (!el) return false;
-        const rect = el.getBoundingClientRect();
-        return rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2;
-      });
+    const container = document.getElementById('pitch-slides');
+    if (!container) return;
 
-      if (currentSectionIndex !== -1) {
-        setCurrentIndex(currentSectionIndex);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = sections.indexOf(entry.target.id);
+            if (idx !== -1) setCurrent(idx);
+          }
+        });
+      },
+      {
+        root: container,
+        threshold: 0.5,
       }
-    };
+    );
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
 
-  const scrollToSection = (direction: 'up' | 'down') => {
-    const targetIndex = direction === 'up' ? currentIndex - 1 : currentIndex + 1;
-    
-    if (targetIndex >= 0 && targetIndex < sections.length) {
-      const targetElement = document.getElementById(sections[targetIndex]);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    return () => observer.disconnect();
+  }, [sections]);
+
+  const goTo = (index: number) => {
+    const container = document.getElementById('pitch-slides');
+    const target = document.getElementById(sections[index]);
+    if (container && target) {
+      container.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
     }
   };
 
+  const prev = () => { if (current > 0) goTo(current - 1); };
+  const next = () => { if (current < sections.length - 1) goTo(current + 1); };
+
+  /* Keyboard arrow navigation */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      if (e.key === 'ArrowUp'   || e.key === 'ArrowLeft')  { e.preventDefault(); prev(); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [current]);
+
   return (
+    /* Desktop: right-side vertical controls */
     <>
-      {/* Desktop - Vertical side navigation */}
-      <div className="hidden md:flex fixed right-8 top-1/2 -translate-y-1/2 z-50 flex-col gap-3">
-        {/* Up button */}
+      <div className="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 z-50 flex-col items-center gap-3">
+        {/* Up */}
         <button
-          onClick={() => scrollToSection('up')}
-          disabled={currentIndex === 0}
-          className={`p-2 transition-all duration-300 ${
-            currentIndex === 0
-              ? 'opacity-30 cursor-not-allowed'
-              : 'opacity-60 hover:opacity-100 hover:scale-110'
+          onClick={prev}
+          disabled={current === 0}
+          aria-label="Previous slide"
+          className={`p-1.5 rounded-md transition-colors duration-150 ${
+            current === 0
+              ? 'text-bathala-teal/20 cursor-not-allowed'
+              : 'text-bathala-teal/60 hover:text-bathala-teal-bright hover:bg-bathala-teal/10'
           }`}
-          aria-label="Previous section"
         >
-          <ChevronUp 
-            className="w-6 h-6 text-bathala-teal-bright" 
-            strokeWidth={1.5}
-          />
+          <ChevronUp className="w-5 h-5" strokeWidth={1.5} />
         </button>
 
-        {/* Section indicators */}
-        <div className="flex flex-col gap-2 py-2">
-          {sections.map((_, index) => (
+        {/* Dot indicators */}
+        <div className="flex flex-col gap-2">
+          {sections.map((id, i) => (
             <button
-              key={index}
-              onClick={() => {
-                const targetElement = document.getElementById(sections[index]);
-                targetElement?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-              className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                index === currentIndex
-                  ? 'bg-bathala-teal-bright scale-150'
-                  : 'bg-bathala-teal/40 hover:bg-bathala-teal hover:scale-125'
+              key={id}
+              onClick={() => goTo(i)}
+              aria-label={`Go to slide: ${SECTION_LABELS[id] ?? id}`}
+              aria-current={i === current ? 'true' : undefined}
+              className={`rounded-full transition-all duration-150 ${
+                i === current
+                  ? 'w-1.5 h-4 bg-bathala-teal-bright'
+                  : 'w-1.5 h-1.5 bg-bathala-teal/30 hover:bg-bathala-teal'
               }`}
-              aria-label={`Go to section ${index + 1}`}
             />
           ))}
         </div>
 
-        {/* Down button */}
+        {/* Down */}
         <button
-          onClick={() => scrollToSection('down')}
-          disabled={currentIndex === sections.length - 1}
-          className={`p-2 transition-all duration-300 ${
-            currentIndex === sections.length - 1
-              ? 'opacity-30 cursor-not-allowed'
-              : 'opacity-60 hover:opacity-100 hover:scale-110'
+          onClick={next}
+          disabled={current === sections.length - 1}
+          aria-label="Next slide"
+          className={`p-1.5 rounded-md transition-colors duration-150 ${
+            current === sections.length - 1
+              ? 'text-bathala-teal/20 cursor-not-allowed'
+              : 'text-bathala-teal/60 hover:text-bathala-teal-bright hover:bg-bathala-teal/10'
           }`}
-          aria-label="Next section"
         >
-          <ChevronDown 
-            className="w-6 h-6 text-bathala-teal-bright animate-bounce" 
-            strokeWidth={1.5}
-          />
+          <ChevronDown className="w-5 h-5" strokeWidth={1.5} />
         </button>
       </div>
 
-      {/* Mobile - Horizontal bottom navigation (dots only) */}
-      <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 glass px-4 py-3 rounded-full">
-        <div className="flex gap-2 items-center">
-          {sections.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => {
-                const targetElement = document.getElementById(sections[index]);
-                targetElement?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-              className={`rounded-full transition-all duration-300 ${
-                index === currentIndex
-                  ? 'w-3 h-3 bg-bathala-teal-bright scale-125'
-                  : 'w-2 h-2 bg-bathala-teal/40 hover:bg-bathala-teal hover:scale-110'
-              }`}
-              aria-label={`Go to section ${index + 1}`}
-            />
-          ))}
-        </div>
+      {/* Slide counter — bottom center on all sizes */}
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2 rounded-full bg-bathala-forest/80 border border-bathala-teal/15 backdrop-blur-sm">
+        {/* Mobile prev */}
+        <button
+          onClick={prev}
+          disabled={current === 0}
+          aria-label="Previous slide"
+          className={`md:hidden transition-colors duration-150 ${
+            current === 0 ? 'text-bathala-teal/20 cursor-not-allowed' : 'text-bathala-teal/60 hover:text-bathala-teal-bright'
+          }`}
+        >
+          <ChevronUp className="w-4 h-4 rotate-[-90deg]" strokeWidth={1.5} />
+        </button>
+
+        <span className="text-bathala-teal text-xs font-body tabular-nums">
+          {String(current + 1).padStart(2, '0')}
+        </span>
+        <span className="text-bathala-teal/30 text-xs">/</span>
+        <span className="text-bathala-muted text-xs font-body tabular-nums">
+          {String(sections.length).padStart(2, '0')}
+        </span>
+        <span className="text-bathala-ivory/60 text-xs font-body hidden sm:inline">
+          — {SECTION_LABELS[sections[current]] ?? ''}
+        </span>
+
+        {/* Mobile next */}
+        <button
+          onClick={next}
+          disabled={current === sections.length - 1}
+          aria-label="Next slide"
+          className={`md:hidden transition-colors duration-150 ${
+            current === sections.length - 1 ? 'text-bathala-teal/20 cursor-not-allowed' : 'text-bathala-teal/60 hover:text-bathala-teal-bright'
+          }`}
+        >
+          <ChevronDown className="w-4 h-4 rotate-[-90deg]" strokeWidth={1.5} />
+        </button>
       </div>
     </>
   );
