@@ -4,12 +4,6 @@ import { motion } from 'framer-motion';
 import { Github } from 'lucide-react';
 import Image from 'next/image';
 
-/**
- * Team section — asymmetric grid.
- * Lead (Mark) gets a large col-span-2 card; the other three are compact.
- * No hover:scale. Border/shadow feedback only.
- */
-
 const teamMembers = [
   {
     name: 'Mark Joseph D. Amarille',
@@ -18,7 +12,6 @@ const teamMembers = [
     bio: 'Engineered the physics engine, networking stack, Unity tooling ecosystem, and backend infrastructure from scratch. The technical foundation of everything the stack does.',
     image: 'https://github.com/Markism-JA.png',
     github: 'https://github.com/Markism-JA',
-    featured: true,
   },
   {
     name: 'Andrei Dimasaka',
@@ -27,7 +20,6 @@ const teamMembers = [
     bio: 'Full character animation pipeline — rigging, combat, ability systems, inventory, and boss mechanics. Turns mythology into gameplay.',
     image: 'https://github.com/AndreiDimasaka.png',
     github: 'https://github.com/AndreiDimasaka',
-    featured: false,
   },
   {
     name: 'Ron Sherwin Bugarin',
@@ -36,7 +28,6 @@ const teamMembers = [
     bio: 'REST APIs, player state, real-time events, and the branching quest system with adaptive difficulty.',
     image: 'https://github.com/Doffy777.png',
     github: 'https://github.com/Doffy777',
-    featured: false,
   },
   {
     name: 'Matthew Molina',
@@ -45,12 +36,8 @@ const teamMembers = [
     bio: 'Terrain, environments, UI systems, character creation, monster AI, authentication, game loop, and SFX integration.',
     image: 'https://github.com/coderold.png',
     github: 'https://github.com/coderold',
-    featured: false,
   },
 ];
-
-const featured = teamMembers.find((m) => m.featured)!;
-const rest = teamMembers.filter((m) => !m.featured);
 
 export default function Team() {
   return (
@@ -80,86 +67,33 @@ export default function Team() {
           </h2>
         </motion.div>
 
-        {/* Asymmetric grid — Mark full-width top row, 3 compact cards below */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Featured card — full width row */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25 }}
-            viewport={{ once: true }}
-            className="md:col-span-3 rounded-xl border border-bathala-teal/15 bg-bathala-forest/30 overflow-hidden hover:border-bathala-teal/35 transition-colors duration-150 group"
-          >
-            <div className="flex flex-col sm:flex-row h-full">
-              {/* Image */}
-              <div className="relative sm:w-72 aspect-square sm:aspect-auto shrink-0 bg-bathala-forest/60 sm:max-h-64">
-                <Image
-                  src={featured.image}
-                  alt={`${featured.name}, ${featured.role}`}
-                  fill
-                  className="object-cover object-top"
-                  sizes="(max-width: 640px) 100vw, 224px"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{ background: 'linear-gradient(to right, transparent 60%, rgba(11,33,27,0.5))' }}
-                  aria-hidden="true"
-                />
-              </div>
-              {/* Content */}
-              <div className="p-6 flex flex-col justify-between flex-1">
-                <div>
-                  <p className="text-bathala-teal text-xs font-medium tracking-widest uppercase mb-2 font-body">
-                    {featured.role}
-                  </p>
-                  <h3 className="font-display font-700 text-bathala-ivory text-xl mb-3 leading-snug">
-                    {featured.name}
-                  </h3>
-                  <p className="text-bathala-ivory/65 text-sm leading-relaxed font-body max-w-[42ch]">
-                    {featured.bio}
-                  </p>
-                </div>
-                <div className="mt-6 flex items-center gap-3">
-                  <a
-                    href={featured.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-bathala-muted text-xs hover:text-bathala-teal-bright transition-colors duration-150 font-body"
-                    aria-label={`${featured.name} on GitHub`}
-                  >
-                    <Github className="w-4 h-4" aria-hidden="true" />
-                    @{featured.handle}
-                  </a>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Three compact cards */}
-          {rest.map((member, i) => (
+        {/* Equal 4-column grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {teamMembers.map((member, i) => (
             <motion.div
               key={member.name}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: (i + 1) * 0.07 }}
+              transition={{ duration: 0.25, delay: i * 0.07 }}
               viewport={{ once: true }}
-              className="rounded-xl border border-bathala-teal/15 bg-bathala-forest/30 overflow-hidden hover:border-bathala-teal/35 transition-colors duration-150 group"
+              className="rounded-xl border border-bathala-teal/15 bg-bathala-forest/30 overflow-hidden hover:border-bathala-teal/35 transition-colors duration-150"
             >
-              {/* Image strip */}
-              <div className="relative w-full aspect-[3/2] bg-bathala-forest/60">
+              {/* Photo */}
+              <div className="relative w-full aspect-square bg-bathala-forest/60">
                 <Image
                   src={member.image}
                   alt={`${member.name}, ${member.role}`}
                   fill
                   className="object-cover object-top"
-                  sizes="(max-width: 768px) 100vw, 400px"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
                 <div
                   className="absolute inset-0"
-                  style={{ background: 'linear-gradient(to bottom, transparent 50%, rgba(7,17,15,0.85))' }}
+                  style={{ background: 'linear-gradient(to bottom, transparent 55%, rgba(7,17,15,0.9))' }}
                   aria-hidden="true"
                 />
               </div>
+
               {/* Content */}
               <div className="p-5">
                 <p className="text-bathala-teal text-xs font-medium tracking-widest uppercase mb-1.5 font-body">
