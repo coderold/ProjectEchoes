@@ -95,8 +95,8 @@ body {
 .firefly:nth-child(18){left:22%;top:68%;animation-delay:-2s}
 
 @keyframes twinkle { 
-  from {opacity:.15;transform:scale(.6)} 
-  to {opacity:1;transform:scale(1.2)} 
+  from {opacity:.08;transform:scale(.6)} 
+  to {opacity:.55;transform:scale(1.2)} 
 }
 
 @keyframes drift { 
