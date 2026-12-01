@@ -269,24 +269,6 @@ section > .container {
   }
 }
 
-/* ─── Stack ticker ─── */
-@keyframes ticker {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker 30s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track {
-    animation: none;
-  }
-}
-
 /* ─── Focus ring ─── */
 :focus-visible {
   outline: 2px solid var(--teal-bright);

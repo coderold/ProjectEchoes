@@ -1,49 +1,77 @@
 'use client';
 
-/**
- * StackBar — horizontal rhythm-break strip listing the 6 stack subsystems.
- * Full-bleed, border-y, no cards. Pure typographic texture.
- */
+import { motion } from 'framer-motion';
 
 const subsystems = [
-  { name: 'ZeroAlloc Core', note: 'MIT · live on NuGet' },
-  { name: 'Lakas Physics', note: 'Apache 2.0 · 60 Hz headless' },
-  { name: 'UltraGate', note: 'Apache 2.0 · 10–12 µs TCP' },
-  { name: 'MetaState', note: 'Apache 2.0 · real-time world' },
-  { name: 'Observability', note: 'Apache 2.0 · ClickHouse + Grafana' },
-  { name: 'Unity Workbench', note: 'Commercial · 6-tool suite' },
+  { name: 'ZeroAlloc Core',  note: '60 Hz headless · 3.92 ms tick',  license: 'MIT'        },
+  { name: 'Lakas Physics',   note: '55k entities · 0 B GC',           license: 'Apache 2.0' },
+  { name: 'UltraGate',       note: '10–12 µs TCP · 0 B GC',           license: 'Apache 2.0' },
+  { name: 'MetaState',       note: 'Real-time world aggregation',      license: 'Apache 2.0' },
+  { name: 'Observability',   note: 'ClickHouse + Grafana',             license: 'Apache 2.0' },
+  { name: 'Unity Workbench', note: '6-tool data-driven suite',         license: 'Commercial' },
 ];
 
-// Duplicate for the continuous ticker loop
-const items = [...subsystems, ...subsystems];
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.07 } },
+};
+
+const cardVariant = {
+  hidden: { opacity: 0, y: 18 },
+  show:   { opacity: 1, y: 0, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] as const } },
+};
+
+const lineVariant = {
+  hidden: { scaleY: 0 },
+  show:   { scaleY: 1, transition: { duration: 0.18, ease: 'easeOut' } },
+};
 
 export default function StackBar() {
   return (
     <div
-      className="w-full border-y border-bathala-teal/15 bg-bathala-forest/50 overflow-hidden py-4"
+      className="w-full border-y border-bathala-teal/15 bg-bathala-forest/50"
       aria-label="Technology stack subsystems"
     >
-      {/* Static fallback list for screen readers / reduced-motion */}
-      <ul className="sr-only">
-        {subsystems.map((s) => (
-          <li key={s.name}>{s.name} — {s.note}</li>
-        ))}
-      </ul>
-
-      {/* Animated ticker — hidden from AT via aria-hidden */}
-      <div className="ticker-track" aria-hidden="true">
-        {items.map((s, i) => (
-          <span key={i} className="inline-flex items-center gap-3 px-8 shrink-0">
-            <span className="text-bathala-teal-bright font-display font-700 text-sm tracking-tight whitespace-nowrap">
+      <motion.ul
+        className="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.3 }}
+      >
+        {subsystems.map((s, i) => (
+          <motion.li
+            key={s.name}
+            variants={cardVariant}
+            className="relative flex flex-col gap-1 py-5 px-4"
+          >
+            {/* Vertical divider — only between items in the same visual row */}
+            {/* On mobile (2-col): show on even indices (right col of each row) */}
+            {/* On sm (3-col): show on indices 1,2,4,5 */}
+            {/* On lg (6-col): show on all except first */}
+            {i > 0 && (
+              <motion.span
+                variants={lineVariant}
+                className={`
+                  absolute left-0 top-3 bottom-3 w-px bg-bathala-teal/15 origin-top
+                  ${i % 2 === 0 ? 'hidden sm:block' : 'block'}
+                  ${i % 3 === 0 ? 'sm:hidden lg:block' : ''}
+                `}
+                aria-hidden="true"
+              />
+            )}
+            <span className="font-display font-700 text-bathala-ivory text-xs leading-snug">
               {s.name}
             </span>
-            <span className="text-bathala-muted text-xs font-body whitespace-nowrap">
+            <span className="text-bathala-muted text-xs font-body leading-relaxed">
               {s.note}
             </span>
-            <span className="w-1 h-1 rounded-full bg-bathala-teal/40 mx-2" />
-          </span>
+            <span className="text-bathala-teal/60 text-xs font-body mt-0.5">
+              {s.license}
+            </span>
+          </motion.li>
         ))}
-      </div>
+      </motion.ul>
     </div>
   );
 }

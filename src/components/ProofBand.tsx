@@ -41,11 +41,11 @@ export default function ProofBand() {
         </p>
 
         {/* Stats — deliberately asymmetric sizes */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-0 sm:divide-x sm:divide-bathala-teal/15">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 divide-y divide-bathala-teal/15 sm:divide-y-0 sm:divide-x sm:divide-bathala-teal/15">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
-              className="sm:px-8 first:pl-0 last:pr-0"
+              className="sm:px-8 first:pl-0 last:pr-0 py-6 sm:py-0"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, delay: i * 0.08 }}

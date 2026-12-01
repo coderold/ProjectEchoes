@@ -116,6 +116,26 @@ export default function Hero() {
               Meet the team
             </a>
           </motion.div>
+
+          {/* ─── Mobile-only inline stats (hidden on md+) ─── */}
+          <motion.div
+            className="flex items-center gap-6 mt-10 md:hidden"
+            variants={heroFade}
+            initial="hidden"
+            animate="show"
+            custom={0.5}
+          >
+            {[
+              { value: '3.92 ms', label: 'physics tick' },
+              { value: '0 B',     label: 'GC allocs' },
+              { value: '494',     label: 'break-even' },
+            ].map((s, i) => (
+              <div key={i}>
+                <p className="font-display font-700 text-bathala-teal-bright text-lg leading-none">{s.value}</p>
+                <p className="text-bathala-muted text-xs font-body mt-0.5">{s.label}</p>
+              </div>
+            ))}
+          </motion.div>
         </div>
 
         {/* ─── Bottom-right floating stats — asymmetric anchor ─── */}

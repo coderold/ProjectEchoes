@@ -19,8 +19,8 @@ const features = [
     metric: '3.92 ms',
     metricLabel: 'full-tick · 55k entities',
     visual: (
-      <div className="w-full h-full flex flex-col justify-center items-start p-8">
-        <p className="text-bathala-muted text-xs uppercase tracking-widest mb-6 font-body">Tick budget · 60 Hz frame = 16.67 ms</p>
+      <div className="w-full h-full flex flex-col justify-center items-start p-5">
+        <p className="text-bathala-muted text-xs uppercase tracking-widest mb-4 font-body">Tick budget · 60 Hz frame = 16.67 ms</p>
         <div className="w-full space-y-3">
           {/* Bar chart rows — deliberate data visualisation */}
           {[
@@ -46,7 +46,7 @@ const features = [
             </div>
           ))}
         </div>
-        <p className="text-bathala-muted text-xs mt-6 font-body">Tested on Intel Core i3-1115G4 · 2-core laptop CPU</p>
+        <p className="text-bathala-muted text-xs mt-4 font-body">Tested on Intel Core i3-1115G4 · 2-core laptop CPU</p>
       </div>
     ),
   },
@@ -59,8 +59,8 @@ const features = [
     metric: '$84 / mo',
     metricLabel: 'flat-rate · vs $500 Photon',
     visual: (
-      <div className="w-full h-full flex flex-col justify-center items-start p-8">
-        <p className="text-bathala-muted text-xs uppercase tracking-widest mb-6 font-body">Monthly hosting at 2,000 CCU</p>
+      <div className="w-full h-full flex flex-col justify-center items-start p-5">
+        <p className="text-bathala-muted text-xs uppercase tracking-widest mb-4 font-body">Monthly hosting at 2,000 CCU</p>
         <div className="w-full space-y-4">
           {[
             { label: 'UltraGate (ours)', cost: '$84', pct: 17, highlight: true },
@@ -85,7 +85,7 @@ const features = [
             </div>
           ))}
         </div>
-        <p className="text-bathala-muted text-xs mt-6 font-body">DigitalOcean c-4 · Apache 2.0 · no vendor lock-in</p>
+        <p className="text-bathala-muted text-xs mt-4 font-body">DigitalOcean c-4 · Apache 2.0 · no vendor lock-in</p>
       </div>
     ),
   },
@@ -98,8 +98,8 @@ const features = [
     metric: '6 tools',
     metricLabel: 'quest · VFX · collision · loot · biome · NPC',
     visual: (
-      <div className="w-full h-full flex flex-col justify-center p-8 gap-3">
-        <p className="text-bathala-muted text-xs uppercase tracking-widest mb-2 font-body">Unity Workbench suite</p>
+      <div className="w-full h-full flex flex-col justify-center p-5 gap-2">
+        <p className="text-bathala-muted text-xs uppercase tracking-widest mb-1 font-body">Unity Workbench suite</p>
         {[
           { name: 'Quest Design Tool', desc: 'Visual branching flow editor' },
           { name: 'VFX Timeline', desc: 'Real-time particle sequencing' },
@@ -163,7 +163,7 @@ export default function FeaturesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25 }}
           viewport={{ once: true }}
-          className="mb-16 lg:mb-24 max-w-xl"
+          className="mb-12 lg:mb-24 max-w-xl"
         >
           <p className="text-bathala-teal text-sm font-medium tracking-widest uppercase mb-3 font-body">
             The Stack
@@ -204,7 +204,7 @@ export default function FeaturesSection() {
           </div>
 
           {/* Right: stacked articles */}
-          <div className="space-y-20 lg:space-y-36">
+          <div className="space-y-14 lg:space-y-36">
             {features.map((feature, i) => (
               <article
                 key={feature.id}
@@ -216,17 +216,19 @@ export default function FeaturesSection() {
                 <p className="text-bathala-teal text-xs font-medium tracking-widest uppercase mb-3 font-body">
                   {feature.eyebrow}
                 </p>
-                <h3 className="font-display font-700 text-bathala-ivory mb-4 leading-snug"
+                <h3 className="font-display font-700 text-bathala-ivory mb-3 leading-snug"
                     style={{ fontSize: 'clamp(1.25rem, 2.5vw, 1.75rem)' }}>
                   {feature.title}
                 </h3>
-                <p className="text-bathala-ivory/65 text-base leading-relaxed font-body max-w-[48ch]">
+                <p className="text-bathala-ivory/65 text-sm leading-relaxed font-body max-w-[48ch]">
                   {feature.body}
                 </p>
 
                 {/* Mobile-only inline visual */}
-                <div className="mt-6 rounded-lg border border-bathala-teal/15 bg-bathala-forest/40 overflow-hidden aspect-[4/3] lg:hidden">
-                  {feature.visual}
+                <div className="mt-5 rounded-lg border border-bathala-teal/15 bg-bathala-forest/40 overflow-hidden lg:hidden">
+                  <div className="p-4">
+                    {feature.visual}
+                  </div>
                 </div>
               </article>
             ))}

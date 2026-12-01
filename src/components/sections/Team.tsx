@@ -67,7 +67,7 @@ export default function Team() {
           </h2>
         </motion.div>
 
-        {/* Equal 4-column grid */}
+        {/* Equal grid — 1 col mobile, 2 col sm, 4 col lg */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {teamMembers.map((member, i) => (
             <motion.div
