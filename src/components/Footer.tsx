@@ -41,7 +41,7 @@ export default function Footer() {
             </p>
           </div>
           <p className="text-bathala-muted text-xs font-body shrink-0">
-            © 2026 Echoes of Bathala Team · TECHNOPRENEURSHIP BM2506
+            © 2026 Echoes of Bathala Team
           </p>
         </div>
       </div>

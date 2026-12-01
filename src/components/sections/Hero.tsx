@@ -65,7 +65,7 @@ export default function Hero() {
             animate="show"
             custom={0.1}
           >
-            Venture Concept Pitch · BM2506
+            Open-Core Multiplayer Infrastructure
           </motion.p>
 
           {/* Main headline — solid, no gradient */}
