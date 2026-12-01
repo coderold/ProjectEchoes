@@ -22,8 +22,14 @@ module.exports = {
         },
       },
       fontFamily: {
-        display: ['Cinzel', 'serif'],
+        display: ['Cabinet Grotesk', 'Inter', 'sans-serif'],
+        heading: ['Cinzel', 'serif'],
         body: ['Inter', 'sans-serif'],
+      },
+      fontWeight: {
+        700: '700',
+        800: '800',
+        900: '900',
       },
       animation: {
         'firefly': 'twinkle 3s infinite alternate, drift 8s ease-in-out infinite',

@@ -2,131 +2,120 @@
 
 import { motion } from 'framer-motion';
 import { CheckCircle2, Cpu, TrendingUp } from 'lucide-react';
+import SlideSection from '@/components/SlideSection';
+
+const shipped = [
+  <><span className="text-bathala-teal-bright font-semibold">3 live NuGet packages</span> — ZeroAlloc.Memory, Platform, MacroBench v0.1.0 — with green 4-OS CI.</>,
+  <><span className="text-bathala-teal-bright font-semibold">960 commits</span> and <span className="text-bathala-teal-bright font-semibold">2,804 C# files</span> in Echoes of Bathala since August 2025.</>,
+  <><span className="text-bathala-teal-bright font-semibold">7-phase authoritative server pipeline</span> + 6-tool Unity Authoring Workbench working end-to-end.</>,
+];
+
+const benchmarks = [
+  { label: 'Lakas',         value: '3.92 ms',     detail: '55k-entity full tick · 0 B GC · 24% of 60 Hz frame' },
+  { label: 'UltraGate',     value: '10–12 µs',    detail: 'TCP latency · 20–500 µs failover' },
+  { label: 'Observability', value: '~0 overhead', detail: 'ClickHouse + Grafana · benchmark-verified' },
+];
+
+const item = {
+  hidden: { opacity: 0, y: 14 },
+  show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.2, delay: i * 0.09 } }),
+};
 
 export default function Proof() {
   return (
-    <section id="proof" className="relative bg-bathala-dark">
-      <div className="container mx-auto px-6 max-w-7xl">
+    <SlideSection id="proof" bg="ink">
+      <div className="w-full max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.25 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="mb-7"
         >
-          <h2 className="font-display text-4xl md:text-5xl font-bold gradient-text mb-4">
-            Proof of Feasibility
+          <p className="text-bathala-teal text-xs font-medium tracking-widest uppercase mb-3 font-body">07 — Proof</p>
+          <h2 className="font-display font-800 text-bathala-ivory leading-tight" style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2.75rem)' }}>
+            R&amp;D Risk Already Retired
           </h2>
-          <p className="text-xl text-bathala-light/80">
-            R&D Risk Already Retired
-          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, delay: 0.1 }}
             viewport={{ once: true }}
-            className="glass p-8"
+            className="rounded-xl border border-bathala-teal/15 bg-bathala-forest/30 p-5"
           >
-            <div className="flex items-center space-x-3 mb-6">
-              <CheckCircle2 className="w-8 h-8 text-bathala-gold" />
-              <h3 className="font-display text-2xl font-semibold text-bathala-lightGold">
-                Shipped & Verifiable Today
-              </h3>
+            <div className="flex items-center gap-2 mb-3">
+              <CheckCircle2 className="w-4 h-4 text-bathala-teal" aria-hidden="true" />
+              <h3 className="font-display font-700 text-bathala-teal-bright text-sm">Shipped &amp; Verifiable</h3>
             </div>
-            <ul className="space-y-4">
-              <li className="flex items-start">
-                <span className="text-bathala-gold mr-2 mt-1">✓</span>
-                <span className="text-bathala-light/90">
-                  <strong className="text-bathala-lightGold">3 live NuGet packages</strong> (ZeroAlloc.Memory, Platform,
-                  MacroBench v0.1.0) with green 4-OS CI.
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-bathala-gold mr-2 mt-1">✓</span>
-                <span className="text-bathala-light/90">
-                  <strong className="text-bathala-lightGold">960 commits</strong> and <strong className="text-bathala-lightGold">2,804 C# files</strong> in Echoes of Bathala since
-                  August 2025.
-                </span>
-              </li>
-              <li className="flex items-start">
-                <span className="text-bathala-gold mr-2 mt-1">✓</span>
-                <span className="text-bathala-light/90">
-                  <strong className="text-bathala-lightGold">7-phase authoritative server pipeline</strong> + 6-tool Unity
-                  Authoring Workbench working end-to-end.
-                </span>
-              </li>
+            <ul className="space-y-2.5">
+              {shipped.map((s, i) => (
+                <motion.li
+                  key={i}
+                  custom={i}
+                  variants={item}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true }}
+                  className="flex items-start gap-2 text-bathala-ivory/70 text-xs font-body leading-relaxed"
+                >
+                  <span className="text-bathala-teal mt-0.5 shrink-0">✓</span>
+                  <span>{s}</span>
+                </motion.li>
+              ))}
             </ul>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, delay: 0.2 }}
             viewport={{ once: true }}
-            className="glass p-8"
+            className="rounded-xl border border-bathala-teal/15 bg-bathala-forest/30 p-5"
           >
-            <div className="flex items-center space-x-3 mb-6">
-              <Cpu className="w-8 h-8 text-bathala-gold" />
-              <h3 className="font-display text-2xl font-semibold text-bathala-lightGold">
-                Measured Benchmarks
-              </h3>
+            <div className="flex items-center gap-2 mb-1">
+              <Cpu className="w-4 h-4 text-bathala-teal" aria-hidden="true" />
+              <h3 className="font-display font-700 text-bathala-teal-bright text-sm">Measured Benchmarks</h3>
             </div>
-            <div className="space-y-4 text-bathala-light/90">
-              <p>
-                <strong className="text-bathala-lightGold">Tested on a humble 2-core Intel Core i3-1115G4</strong> (2.1 GHz
-                laptop CPU):
-              </p>
-              <ul className="space-y-3 pl-4">
-                <li className="flex items-start">
-                  <span className="text-bathala-gold mr-2">•</span>
-                  <span>
-                    <strong className="text-bathala-gold">Lakas:</strong> 55k-entity full tick in <strong>3.92 ms</strong> (under 24% of
-                    60 Hz / 16.67 ms frame, 0 B GC)
-                  </span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-bathala-gold mr-2">•</span>
-                  <span>
-                    <strong className="text-bathala-gold">UltraGate:</strong> 10–12 µs TCP & 20–500 µs failover
-                  </span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-bathala-gold mr-2">•</span>
-                  <span>
-                    <strong className="text-bathala-gold">Observability:</strong> Practical performance invisibility with native
-                    ClickHouse + Grafana
-                  </span>
-                </li>
-              </ul>
+            <p className="text-bathala-ivory/40 text-xs font-body mb-3">Intel Core i3-1115G4 · 2-core · 2.1 GHz</p>
+            <div className="divide-y divide-bathala-teal/10">
+              {benchmarks.map((b, i) => (
+                <motion.div
+                  key={i}
+                  custom={i}
+                  variants={item}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true }}
+                  className="py-2.5 first:pt-0 last:pb-0"
+                >
+                  <div className="flex items-baseline gap-2 mb-0.5 flex-wrap">
+                    <span className="text-bathala-muted text-xs font-body w-24 shrink-0">{b.label}</span>
+                    <span className="font-display font-700 text-bathala-teal-bright text-sm tabular-nums">{b.value}</span>
+                  </div>
+                  <p className="text-bathala-ivory/40 text-xs font-body leading-relaxed pl-26" style={{ paddingLeft: '6.5rem' }}>{b.detail}</p>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.25, delay: 0.3 }}
           viewport={{ once: true }}
-          className="glass p-8 border-l-4 border-bathala-gold"
+          className="rounded-xl border-l-2 border-bathala-teal bg-bathala-teal/5 px-5 py-3 flex items-start gap-3"
         >
-          <div className="flex items-start space-x-4">
-            <TrendingUp className="w-6 h-6 text-bathala-gold flex-shrink-0 mt-1" />
-            <div>
-              <h4 className="font-display text-lg font-semibold text-bathala-lightGold mb-2">
-                Production Silicon Projection
-              </h4>
-              <p className="text-bathala-light/90 leading-relaxed">
-                Projected on dedicated production silicon (DO c-4 / Xeon / EPYC):{' '}
-                <strong className="text-bathala-gold">1.8x–3.0x additional tick headroom</strong> & player density per $84/mo
-                node.
-              </p>
-            </div>
-          </div>
+          <TrendingUp className="w-4 h-4 text-bathala-teal shrink-0 mt-0.5" aria-hidden="true" />
+          <p className="text-bathala-ivory/75 text-xs font-body leading-relaxed">
+            <span className="text-bathala-teal-bright font-semibold">Production silicon projection: </span>
+            on a dedicated DO c-4 / Xeon / EPYC — <span className="text-bathala-teal-bright font-semibold">1.8×–3.0× additional tick headroom</span> and player density per $84/mo node.
+          </p>
         </motion.div>
       </div>
-    </section>
+    </SlideSection>
   );
 }

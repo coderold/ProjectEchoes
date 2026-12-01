@@ -1,119 +1,76 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import SlideSection from '@/components/SlideSection';
 
-const competitors = [
-  {
-    name: 'SpatialOS (Improbable)',
-    funding: '$502M Series B; pivoted to M²; sold MPG ($97M)',
-    hosting: 'Elastic cloud bills bankrupted studios (Worlds Adrift, Mavericks)',
-    risk: '2019 Unity EULA crisis revoked license keys',
-    gtm: 'Abstract middleware without a hit game',
-  },
-  {
-    name: 'Photon Cloud',
-    funding: 'Established relay SaaS',
-    hosting: 'Metered CCU ($250–$500/mo for 1k–2k CCU)',
-    risk: 'Proprietary lock-in',
-    gtm: 'SDK first',
-  },
-  {
-    name: 'Our Open-Core Stack',
-    funding: 'Bootstrapped; R&D already built',
-    hosting: 'Flat-rate commodity VPS ($84/mo DigitalOcean c-4)',
-    risk: 'Apache 2.0 + MIT core; no Unity on server',
-    gtm: 'Game-first (Echoes of Bathala) -> B2B Workbench',
-  },
+const rows = [
+  { label: 'Funding / Fate',  spatialOS: '$502M Series B · pivoted · sold MPG ($97M)',         photon: 'Established relay SaaS',                            ours: 'Bootstrapped · R&D already built' },
+  { label: 'Hosting Model',   spatialOS: 'Elastic cloud · bankrupted studios (Worlds Adrift)',   photon: 'Metered CCU · $250–$500/mo for 1k–2k CCU',         ours: 'Flat-rate $84/mo DigitalOcean c-4' },
+  { label: 'Platform Risk',   spatialOS: '2019 Unity EULA crisis revoked license keys',          photon: 'Proprietary lock-in',                               ours: 'Apache 2.0 + MIT · no Unity on server' },
+  { label: 'Go-To-Market',    spatialOS: 'Abstract middleware · no hit game',                    photon: 'SDK first',                                         ours: 'Game first → B2B Workbench' },
 ];
 
 export default function Competition() {
   return (
-    <section id="competition" className="relative bg-bathala-navy">
-      <div className="container mx-auto px-6 max-w-7xl">
+    <SlideSection id="competition" bg="forest">
+      <div className="w-full max-w-6xl">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.25 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="mb-7"
         >
-          <h2 className="font-display text-4xl md:text-5xl font-bold gradient-text mb-4">
-            Competitive Reality
+          <p className="text-bathala-teal text-xs font-medium tracking-widest uppercase mb-3 font-body">04 — Competition</p>
+          <h2 className="font-display font-800 text-bathala-ivory leading-tight" style={{ fontSize: 'clamp(1.5rem, 3.5vw, 2.75rem)' }}>
+            Learning From SpatialOS ($502M) &amp; Cloud Relays
           </h2>
-          <p className="text-xl text-bathala-light/80">
-            Learning From SpatialOS ($502M) & Cloud Relays
-          </p>
         </motion.div>
 
-        <div className="overflow-x-auto mb-12">
-          <table className="w-full glass">
+        {/* Table — overflow-x-auto so it scrolls horizontally on mobile instead of clipping */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, delay: 0.1 }}
+          viewport={{ once: true }}
+          className="rounded-xl border border-bathala-teal/15 bg-bathala-ink/40 overflow-x-auto mb-4"
+        >
+          <table className="w-full text-xs font-body min-w-[560px]">
             <thead>
-              <tr className="border-b border-bathala-gold/20">
-                <th className="p-4 text-left font-display text-bathala-gold">Dimension</th>
-                {competitors.map((comp, i) => (
-                  <th
-                    key={i}
-                    className="p-4 text-left font-display text-bathala-lightGold"
-                  >
-                    {comp.name}
-                  </th>
-                ))}
+              <tr className="border-b border-bathala-teal/15">
+                <th className="text-left p-3 text-bathala-muted font-medium w-28">Dimension</th>
+                <th className="text-left p-3 text-bathala-ivory/70 font-display font-700">SpatialOS</th>
+                <th className="text-left p-3 text-bathala-ivory/70 font-display font-700">Photon Cloud</th>
+                <th className="text-left p-3 text-bathala-teal-bright font-display font-700">Our Stack</th>
               </tr>
             </thead>
-            <tbody className="text-sm">
-              <tr className="border-b border-bathala-gold/10">
-                <td className="p-4 font-semibold text-bathala-light">Funding / Fate</td>
-                {competitors.map((comp, i) => (
-                  <td key={i} className="p-4 text-bathala-light/80">
-                    {comp.funding}
-                  </td>
-                ))}
-              </tr>
-              <tr className="border-b border-bathala-gold/10">
-                <td className="p-4 font-semibold text-bathala-light">Hosting Model</td>
-                {competitors.map((comp, i) => (
-                  <td key={i} className="p-4 text-bathala-light/80">
-                    {comp.hosting}
-                  </td>
-                ))}
-              </tr>
-              <tr className="border-b border-bathala-gold/10">
-                <td className="p-4 font-semibold text-bathala-light">Platform Risk</td>
-                {competitors.map((comp, i) => (
-                  <td key={i} className="p-4 text-bathala-light/80">
-                    {comp.risk}
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-semibold text-bathala-light">Go-To-Market</td>
-                {competitors.map((comp, i) => (
-                  <td key={i} className="p-4 text-bathala-light/80">
-                    {comp.gtm}
-                  </td>
-                ))}
-              </tr>
+            <tbody>
+              {rows.map((row, i) => (
+                <tr key={i} className="border-b border-bathala-teal/10 last:border-0">
+                  <td className="p-3 text-bathala-muted font-medium shrink-0 whitespace-nowrap">{row.label}</td>
+                  <td className="p-3 text-bathala-ivory/55 leading-relaxed">{row.spatialOS}</td>
+                  <td className="p-3 text-bathala-ivory/55 leading-relaxed">{row.photon}</td>
+                  <td className="p-3 text-bathala-teal-bright leading-relaxed font-medium">{row.ours}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
-        </div>
+        </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.25, delay: 0.25 }}
           viewport={{ once: true }}
-          className="glass p-8 border-l-4 border-bathala-gold text-center"
+          className="rounded-xl border-l-2 border-bathala-teal bg-bathala-teal/5 px-5 py-3"
         >
-          <h3 className="font-display text-2xl font-semibold gradient-text mb-4">
-            Core MOAT
-          </h3>
-          <p className="text-bathala-light text-lg leading-relaxed">
+          <h3 className="font-display font-700 text-bathala-teal-bright text-sm mb-1">Core MOAT</h3>
+          <p className="text-bathala-ivory/75 text-xs font-body leading-relaxed">
             Zero-alloc IP + Apache 2.0 trust + 6-tool Unity Workbench +{' '}
-            <strong className="text-bathala-gold">66% lower hosting cost</strong> at
-            1,000–2,000 CCU.
+            <span className="text-bathala-teal-bright font-semibold">66% lower hosting cost</span> at 1,000–2,000 CCU.
           </p>
         </motion.div>
       </div>
-    </section>
+    </SlideSection>
   );
 }

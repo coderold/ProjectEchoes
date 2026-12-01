@@ -1,240 +1,154 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ChevronDown, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+
+// OVERRIDE: canonical motion limit → 400ms [craft tier §5] — hero choreography only
+const heroFade = {
+  hidden: { opacity: 0, y: 24 },
+  show: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, delay, ease: [0.22, 1, 0.36, 1] },
+  }),
+};
 
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex items-center justify-center min-h-screen overflow-hidden"
+      className="relative min-h-screen flex items-center overflow-hidden bg-bathala-ink"
+      aria-label="Introduction"
     >
-      {/* Animated background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-bathala-void via-bathala-dark to-bathala-navy opacity-90" />
-      
-      {/* Floating orbs */}
-      <motion.div
-        animate={{
-          y: [0, -30, 0],
-          x: [0, 20, 0],
-          scale: [1, 1.1, 1],
-        }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-        className="absolute top-20 right-20 w-32 h-32 bg-bathala-teal/10 rounded-full blur-2xl"
-      />
-      <motion.div
-        animate={{
-          y: [0, 40, 0],
-          x: [0, -30, 0],
-          scale: [1, 1.2, 1],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 1
-        }}
-        className="absolute bottom-32 left-32 w-48 h-48 bg-bathala-mint/10 rounded-full blur-3xl"
-      />
-      <motion.div
-        animate={{
-          y: [0, -20, 0],
-          x: [0, 15, 0],
-          scale: [1, 1.15, 1],
-        }}
-        transition={{
-          duration: 7,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 2
-        }}
-        className="absolute top-1/2 right-1/4 w-40 h-40 bg-bathala-sky/10 rounded-full blur-2xl"
-      />
-
-      <div className="container mx-auto px-6 relative z-10 py-20">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-5xl mx-auto"
+      {/* ─── Decorative oversized editorial type — craft tier §3 ─── */}
+      {/* OVERRIDE: ambient one section → viewport-wide, still max one per page [craft tier §5] */}
+      <div
+        className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
+        aria-hidden="true"
+      >
+        <span
+          className="font-display font-900 leading-none tracking-tighter text-[clamp(96px,22vw,340px)] text-bathala-forest whitespace-nowrap"
+          style={{ opacity: 0.18, letterSpacing: '-0.04em' }}
         >
-          <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mb-6 relative"
-          >
-            {/* Sparkle decorations */}
-            <motion.div
-              animate={{
-                rotate: [0, 360],
-                scale: [1, 1.2, 1],
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "linear"
-              }}
-              className="absolute -top-8 left-1/4 text-bathala-teal"
-            >
-              <Sparkles className="w-6 h-6" />
-            </motion.div>
-            <motion.div
-              animate={{
-                rotate: [360, 0],
-                scale: [1, 1.3, 1],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "linear",
-                delay: 1
-              }}
-              className="absolute -top-6 right-1/4 text-bathala-mint"
-            >
-              <Sparkles className="w-5 h-5" />
-            </motion.div>
+          BATHALA
+        </span>
+      </div>
 
-            <motion.h1 
-              className="font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight"
-              animate={{
-                textShadow: [
-                  "0 0 20px rgba(110, 182, 166, 0.3)",
-                  "0 0 40px rgba(168, 230, 207, 0.4)",
-                  "0 0 20px rgba(110, 182, 166, 0.3)",
-                ]
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              <span className="gradient-text">Echoes of Bathala</span>
-            </motion.h1>
-            
-            {/* Animated divider */}
-            <motion.div 
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="h-1 w-32 mx-auto relative mb-6 overflow-hidden"
-            >
-              <motion.div
-                animate={{
-                  x: ["-100%", "200%"]
-                }}
-                transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  ease: "linear"
-                }}
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-bathala-teal to-transparent"
-              />
-            </motion.div>
-          </motion.div>
+      {/* ─── Noise grain overlay ─── */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.04]"
+        aria-hidden="true"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+          backgroundSize: '180px 180px',
+        }}
+      />
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-xl sm:text-2xl md:text-4xl font-display font-semibold text-bathala-lightGold mb-8 leading-tight px-4"
-          >
-            <motion.span
-              animate={{
-                color: ["#e8c778", "#b1ead3", "#e8c778"]
-              }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              The Vertical Multiplayer Stack
-            </motion.span>
-          </motion.h2>
+      {/* ─── Radial glow — single colour accent, not gradient text ─── */}
+      <div
+        className="pointer-events-none absolute top-0 left-1/4 w-[600px] h-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+        aria-hidden="true"
+        style={{
+          background: 'radial-gradient(circle, rgba(110,182,166,0.08) 0%, transparent 70%)',
+        }}
+      />
 
+      {/* ─── Main content — left-aligned, asymmetric split ─── */}
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-32">
+        <div className="max-w-2xl">
+          {/* Eyebrow */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="text-base sm:text-lg md:text-xl text-bathala-light leading-relaxed mb-12 max-w-3xl mx-auto px-4"
+            className="text-bathala-teal text-sm font-medium tracking-widest uppercase mb-6 font-body"
+            variants={heroFade}
+            initial="hidden"
+            animate="show"
+            custom={0.1}
           >
-            Eliminating Multiplayer R&D Risk and Cloud CCU Taxes Through an
-            Open-Core Bare-Metal C# Stack
+            Open-Core Multiplayer Infrastructure
           </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center px-4"
+          {/* Main headline — solid, no gradient */}
+          <motion.h1
+            className="font-display font-800 leading-[1.05] tracking-tight text-bathala-ivory mb-6"
+            style={{ fontSize: 'clamp(2.75rem, 6vw, 5rem)' }}
+            variants={heroFade}
+            initial="hidden"
+            animate="show"
+            custom={0.2}
           >
-            <motion.a
+            The Vertical
+            <br />
+            <span className="text-bathala-teal-bright">Multiplayer Stack.</span>
+          </motion.h1>
+
+          {/* Subheadline */}
+          <motion.p
+            className="text-bathala-ivory/70 text-lg leading-relaxed mb-10 max-w-[52ch] font-body"
+            variants={heroFade}
+            initial="hidden"
+            animate="show"
+            custom={0.3}
+          >
+            Open-core bare-metal C# infrastructure that eliminates multiplayer R&amp;D risk
+            and cloud CCU billing — proven by a live Philippine-mythology action-RPG.
+          </motion.p>
+
+          {/* CTAs — one primary, one text link */}
+          <motion.div
+            className="flex items-center gap-6 flex-wrap"
+            variants={heroFade}
+            initial="hidden"
+            animate="show"
+            custom={0.4}
+          >
+            <a
               href="/pitch"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-bathala-teal to-bathala-teal-bright text-bathala-ink font-semibold rounded-lg shadow-lg shadow-bathala-teal/30 transition-all duration-300 text-center relative overflow-hidden group"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-bathala-teal text-bathala-ink font-semibold text-sm transition-colors duration-150 hover:bg-bathala-teal-bright focus-visible:ring-2 focus-visible:ring-bathala-teal-bright focus-visible:ring-offset-2 focus-visible:ring-offset-bathala-ink"
             >
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-bathala-mint to-bathala-sky opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-              />
-              <span className="relative z-10">Explore the Pitch</span>
-            </motion.a>
-            <motion.a
+              Explore the pitch
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
               href="#team"
-              whileHover={{ scale: 1.05, borderColor: "rgba(110, 182, 166, 1)" }}
-              whileTap={{ scale: 0.95 }}
-              className="w-full sm:w-auto px-8 py-4 glass text-bathala-ivory font-semibold rounded-lg transition-all duration-300 text-center"
+              className="text-bathala-ivory/60 text-sm font-medium hover:text-bathala-teal-bright transition-colors duration-150 underline underline-offset-4 decoration-bathala-teal/40 hover:decoration-bathala-teal"
             >
-              Meet the Team
-            </motion.a>
+              Meet the team
+            </a>
           </motion.div>
+        </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-            className="mt-16 text-xs sm:text-sm text-bathala-light/60 px-4"
-          >
-            <motion.p
-              animate={{
-                opacity: [0.6, 1, 0.6]
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              Building the future of multiplayer gaming
-            </motion.p>
-          </motion.div>
-        </motion.div>
-
-        {/* Scroll indicator */}
+        {/* ─── Bottom-right floating stats — asymmetric anchor ─── */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1.4 }}
-          className="absolute bottom-12 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2"
+          className="absolute bottom-10 right-6 sm:right-10 lg:right-16 hidden md:flex flex-col items-end gap-4"
+          variants={heroFade}
+          initial="hidden"
+          animate="show"
+          custom={0.6}
         >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          >
-            <ChevronDown className="w-6 h-6 text-bathala-teal" />
-          </motion.div>
+          <div className="text-right">
+            <p className="text-bathala-teal-bright text-2xl font-display font-700 leading-none">3.92 ms</p>
+            <p className="text-bathala-muted text-xs mt-1">55k-entity physics tick</p>
+          </div>
+          <div className="w-px h-8 bg-bathala-teal/20 self-end" aria-hidden="true" />
+          <div className="text-right">
+            <p className="text-bathala-teal-bright text-2xl font-display font-700 leading-none">0 B</p>
+            <p className="text-bathala-muted text-xs mt-1">GC allocations</p>
+          </div>
+          <div className="w-px h-8 bg-bathala-teal/20 self-end" aria-hidden="true" />
+          <div className="text-right">
+            <p className="text-bathala-teal-bright text-2xl font-display font-700 leading-none">494</p>
+            <p className="text-bathala-muted text-xs mt-1">copies to break even</p>
+          </div>
         </motion.div>
       </div>
+
+      {/* ─── Bottom fade-out into next section ─── */}
+      <div
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-32"
+        aria-hidden="true"
+        style={{ background: 'linear-gradient(to bottom, transparent, #07110f)' }}
+      />
     </section>
   );
 }

@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -17,6 +18,11 @@
   --muted: #9eaa9e;
   font-family: 'Inter', sans-serif;
   color: var(--ivory);
+}
+
+/* Cabinet Grotesk display font utility */
+.font-cabinet {
+  font-family: 'Cabinet Grotesk', 'Inter', sans-serif;
 }
 
 * {
@@ -136,8 +142,8 @@ button:focus-visible {
 .firefly:nth-child(18){left:22%;top:68%;animation-delay:-2s}
 
 @keyframes twinkle { 
-  from {opacity:.15;transform:scale(.6)} 
-  to {opacity:1;transform:scale(1.2)} 
+  from {opacity:.08;transform:scale(.6)} 
+  to {opacity:.55;transform:scale(1.2)} 
 }
 
 @keyframes drift { 
@@ -147,7 +153,7 @@ button:focus-visible {
   75% { transform: translateY(-10px) translateX(2px); }
 }
 
-/* Gradient text */
+/* Gradient text — used in pitch deck sections only, not homepage hero */
 .gradient-text {
   background: linear-gradient(135deg, var(--teal-bright) 0%, var(--lavender) 50%, var(--sky) 100%);
   -webkit-background-clip: text;
@@ -229,3 +235,67 @@ section > .container {
     padding: 60px 20px;
   }
 }
+
+/* ─── Gradient text (teal only — brand asset) ─── */
+.gradient-teal {
+  background: linear-gradient(135deg, var(--teal-bright) 0%, var(--teal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Shimmer line ─── */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-line {
+  background: linear-gradient(90deg, transparent 0%, var(--teal-bright) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ─── Reduced motion: freeze all decorative animations ─── */
+@media (prefers-reduced-motion: reduce) {
+  .firefly,
+  .shimmer-line {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ─── Stack ticker ─── */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* ─── Focus ring ─── */
+:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 3px;
+}
+
+/* ─── Proof number entrance ─── */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
