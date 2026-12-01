@@ -80,19 +80,19 @@ export default function Team() {
           </h2>
         </motion.div>
 
-        {/* Asymmetric grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {/* Featured card — spans 2 cols on lg */}
+        {/* Asymmetric grid — Mark full-width top row, 3 compact cards below */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {/* Featured card — full width row */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25 }}
             viewport={{ once: true }}
-            className="lg:col-span-2 rounded-xl border border-bathala-teal/15 bg-bathala-forest/30 overflow-hidden hover:border-bathala-teal/35 transition-colors duration-150 group"
+            className="md:col-span-3 rounded-xl border border-bathala-teal/15 bg-bathala-forest/30 overflow-hidden hover:border-bathala-teal/35 transition-colors duration-150 group"
           >
             <div className="flex flex-col sm:flex-row h-full">
               {/* Image */}
-              <div className="relative sm:w-56 aspect-square sm:aspect-auto shrink-0 bg-bathala-forest/60">
+              <div className="relative sm:w-72 aspect-square sm:aspect-auto shrink-0 bg-bathala-forest/60 sm:max-h-64">
                 <Image
                   src={featured.image}
                   alt={`${featured.name}, ${featured.role}`}
